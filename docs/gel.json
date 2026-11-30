@@ -8,7 +8,10 @@
     "done-without-green": "block",
     "api-contract": "block",
     "migrations-append-only": "block",
-    "north-star": "report"
+    "north-star": "report",
+    "worker-site-hygiene": "report",
+    "package-metadata": "report",
+    "wrangler-observability": "report"
   },
   "status": "experimental",
   "owner": "@odykyi",
