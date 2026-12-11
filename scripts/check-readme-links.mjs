@@ -33,7 +33,8 @@ if (process.argv.includes('--external')) {
       await response.body?.cancel();
       return response.ok ? '' : `${url}: HTTP ${response.status}`;
     } catch (error) {
-      return `${url}: ${error.message}`;
+      const message = String(error.message).replace(/[\r\n]/g, ' ');
+      return `${url}: ${message}`;
     }
   }));
   errors.push(...results.filter(Boolean));
