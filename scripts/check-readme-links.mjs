@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const readmes = ['README.md', 'README.zh-CN.md', 'README.zh-TW.md'];
+const checkExternal = process.argv.includes('--external');
 const cases = new Map();
 const external = new Set();
 const errors = [];
@@ -26,7 +27,7 @@ for (const readme of readmes.slice(1)) {
   for (const path of paths) if (!original.has(path)) errors.push(`${readme}: extra link to ${path}`);
 }
 
-if (process.argv.includes('--external')) {
+if (checkExternal) {
   const results = await Promise.all([...external].map(async (url) => {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
@@ -45,5 +46,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(`Checked ${original.size} case links across ${readmes.length} READMEs.`);
-  if (process.argv.includes('--external')) console.log(`Checked ${external.size} external links.`);
+  if (checkExternal) console.log(`Checked ${external.size} external links.`);
 }
