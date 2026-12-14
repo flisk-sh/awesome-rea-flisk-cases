@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-A curated collection of **reverse-engineering cases where an AI agent analyzes an app with [REA](https://github.com/morluto/rea), and [Flisk CLI](https://github.com/flisk-sh/flisk) turns the findings into a local stack you can run.**
+A curated collection of **reverse-engineering cases where an AI agent analyzes an app with [REA](https://github.com/morluto/rea), and [Flisk CLI](https://github.com/flisk-sh/flisk-cli) turns the findings into a local stack you can run.**
 
 Each case answers three questions:
 
